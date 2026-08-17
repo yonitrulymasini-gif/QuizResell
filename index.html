@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confidentialité — Quiz Resell</title>
+<meta name="description" content="Politique de confidentialité de l'application Quiz Resell : aucune donnée personnelle collectée, fonctionnement hors ligne.">
+<style>
+  :root {
+    --bg: #f6f6f3;
+    --surface: #ffffff;
+    --surface-2: #edece5;
+    --text: #14151a;
+    --text-muted: #5a5c5f;
+    --border: #dedcd3;
+    --accent: #62710a;
+    --accent-bg: #e6ecc4;
+    --accent-on: #14151a;
+    --radius: 3px;
+
+    --font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", "SF Mono", Consolas, monospace;
+    --font-body: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b0b0c;
+      --surface: #17181a;
+      --surface-2: #1e2022;
+      --text: #f6f6f3;
+      --text-muted: #97999c;
+      --border: #2b2d2f;
+      --accent: #ccf023;
+      --accent-bg: #23260a;
+      --accent-on: #0b0b0c;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0b0b0c;
+    --surface: #17181a;
+    --surface-2: #1e2022;
+    --text: #f6f6f3;
+    --text-muted: #97999c;
+    --border: #2b2d2f;
+    --accent: #ccf023;
+    --accent-bg: #23260a;
+    --accent-on: #0b0b0c;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .rule {
+    height: 3px;
+    background: var(--accent);
+  }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+
+  header.doc {
+    padding-top: 40px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 36px;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  h1 {
+    font-size: clamp(32px, 6vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin: 10px 0 14px;
+    text-wrap: balance;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .chip.accent {
+    background: var(--accent-bg);
+    color: var(--accent);
+    border-color: transparent;
+    font-weight: 600;
+  }
+
+  nav.toc {
+    margin: 0 0 44px;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  nav.toc .eyebrow { margin-bottom: 10px; display: block; }
+
+  nav.toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px 20px;
+  }
+
+  nav.toc a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    border-bottom: 1px solid transparent;
+  }
+
+  nav.toc a:hover { border-bottom-color: var(--accent); }
+
+  section {
+    margin-bottom: 44px;
+    scroll-margin-top: 20px;
+  }
+
+  section > .label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  section h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0 0 12px;
+    letter-spacing: -0.005em;
+  }
+
+  p { margin: 0 0 14px; max-width: 66ch; }
+  p:last-child { margin-bottom: 0; }
+
+  .lede {
+    font-size: 18px;
+    color: var(--text);
+  }
+
+  strong { font-weight: 700; }
+
+  ul { margin: 0 0 14px; padding-left: 22px; max-width: 62ch; }
+  li { margin-bottom: 6px; }
+  li:last-child { margin-bottom: 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4px 0 16px;
+    font-size: 15px;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin: 4px 0 18px;
+  }
+
+  .tag-block {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin: 4px 0 18px;
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: auto;
+  }
+
+  .card-title {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: var(--text-muted);
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 560px) {
+    .two-col { grid-template-columns: 1fr; }
+    nav.toc ol { grid-template-columns: 1fr; }
+  }
+
+  .callout {
+    border-left: 3px solid var(--accent);
+    padding: 4px 0 4px 16px;
+    color: var(--text);
+    max-width: 62ch;
+  }
+
+  footer.doc {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    margin-top: 56px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: baseline;
+  }
+
+  footer.doc a {
+    font-family: var(--font-mono);
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 14px;
+    border-bottom: 1px solid currentColor;
+  }
+
+  footer.doc .fine {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="rule"></div>
+<div class="page">
+
+  <header class="doc">
+    <span class="eyebrow">Politique de confidentialité</span>
+    <h1>Quiz Resell</h1>
+    <div class="meta-row">
+      <span class="chip">Mis à jour le 17 août 2026</span>
+      <span class="chip accent">Aucune donnée personnelle</span>
+      <span class="chip accent">Fonctionne hors ligne</span>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Sommaire">
+    <span class="eyebrow">Sommaire</span>
+    <ol>
+      <li><a href="#enregistre">Ce que l'appli enregistre</a></li>
+      <li><a href="#admob">Les publicités AdMob</a></li>
+      <li><a href="#mesures">Les mesures d'usage</a></li>
+      <li><a href="#nefaitpas">Ce qu'elle ne fait pas</a></li>
+      <li><a href="#estimation">L'estimation d'une pièce</a></li>
+      <li><a href="#permissions">Les permissions</a></li>
+      <li><a href="#vinted">Le lien vers Vinted</a></li>
+      <li><a href="#supprimer">Supprimer tes données</a></li>
+      <li><a href="#enfants">Les enfants</a></li>
+      <li><a href="#modifications">Modifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
+
+  <section id="intro">
+    <p class="lede">Quiz Resell ne demande ni compte ni inscription et ne collecte <strong>aucune donnée personnelle</strong>. Le quiz, le répertoire et l'estimation fonctionnent entièrement hors ligne. Deux choses seulement ouvrent une connexion : des compteurs anonymes et les <strong>pubs AdMob</strong> qui financent l'application, décrites ci-dessous.</p>
+  </section>
+
+  <section id="enregistre">
+    <div class="label">Sur ton téléphone</div>
+    <h2>Ce que l'application enregistre</h2>
+    <p>Deux choses, toutes deux stockées <strong>uniquement dans l'espace privé de l'application sur ton appareil</strong> :</p>
+    <table>
+      <thead>
+        <tr><th>Donnée</th><th>À quoi elle sert</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Tes bonnes et mauvaises réponses par marque</td><td>Alimenter le mode Révision</td></tr>
+        <tr><td>Ton meilleur score par mode de jeu</td><td>L'afficher sur l'accueil et le bilan</td></tr>
+      </tbody>
+    </table>
+    <p>Rien de tout cela ne quitte l'appareil. L'application ne possède aucun compte, aucun identifiant utilisateur, aucun profil.</p>
+  </section>
+
+  <section id="admob">
+    <div class="label">Ce qui finance l'appli</div>
+    <h2>Les publicités AdMob</h2>
+    <p>L'application affiche des bannières publicitaires, fournies par <strong>AdMob (Google)</strong>, sur l'écran de quiz et sur le répertoire. C'est ce qui finance une application gratuite, sans compte ni abonnement.</p>
+    <p><strong>Au premier lancement</strong>, un écran de consentement s'affiche si tu es dans l'Union européenne (ou un territoire équivalent) : tu y choisis d'autoriser ou non les pubs personnalisées. Tu peux revenir sur ce choix à tout moment depuis les réglages de confidentialité proposés par ce même écran.</p>
+    <div class="callout">
+      <p><strong>Ce que ça implique</strong>, que la pub soit personnalisée ou non : ton téléphone échange des données avec Google pour recevoir et mesurer les pubs affichées — notamment un <strong>identifiant publicitaire</strong>, propre à ton appareil et remis à zéro ou désactivable dans les réglages Android. Ces échanges sont gérés par Google, pas par Quiz Resell : c'est la <a href="https://policies.google.com/privacy" style="color:var(--accent);">politique de confidentialité de Google</a> et, pour les pubs elles-mêmes, celle d'<a href="https://support.google.com/admob/answer/6128543" style="color:var(--accent);">AdMob</a> qui s'appliquent à cette partie-là.</p>
+    </div>
+    <p style="margin-top:16px;">L'application elle-même ne voit, ne stocke et ne transmet <strong>aucune de ces données</strong> : c'est le SDK AdMob, sur ton téléphone, qui parle directement à Google.</p>
+  </section>
+
+  <section id="mesures">
+    <div class="label">Ce que Quiz Resell envoie lui-même</div>
+    <h2>Les mesures d'usage</h2>
+    <p>Pour savoir quoi améliorer, l'application compte ce qui est ouvert. Ces compteurs partent groupés, au plus une fois par heure.</p>
+
+    <div class="tag-block">
+      <div class="card-title" style="margin-bottom:8px;">Ce qui est envoyé — uniquement des totaux</div>
+      fiche:carhartt = 3<br>
+      partie:duel = 1<br>
+      recherche:arcteryx = 1
+    </div>
+
+    <p><strong>Ce qui n'est jamais envoyé</strong>, et ne peut pas l'être puisque l'application ne le collecte pas :</p>
+    <ul>
+      <li>aucun <strong>identifiant</strong> : ni identifiant publicitaire, ni identifiant d'appareil, ni identifiant d'installation, ni numéro de série ;</li>
+      <li>aucune <strong>donnée personnelle</strong> : ni nom, ni adresse e-mail, ni numéro de téléphone, ni position ;</li>
+      <li>aucun score, aucune progression, aucun horodatage précis.</li>
+    </ul>
+
+    <div class="callout">
+      <p><strong>Conséquence, et c'est le point important :</strong> deux envois venant du même téléphone sont <strong>indiscernables</strong>. Le serveur ne reçoit que des nombres à additionner. Il ne peut pas te reconnaître d'une fois sur l'autre, ni reconstituer ton usage, ni te rattacher quoi que ce soit — parce que rien ne le désigne.</p>
+    </div>
+
+    <p style="margin-top:16px;"><strong>Où ça va.</strong> Vers un serveur exploité par l'éditeur de l'application, hébergé dans l'Union européenne. Ces compteurs ne sont ni vendus, ni cédés, ni partagés avec un tiers.</p>
+
+    <p><strong>Dans la version publiée, ces mesures sont désactivées</strong> : l'application ne compte rien et n'ouvre aucune connexion. Cette section décrira le dispositif le jour où elles seront activées, et elle sera alors mise à jour avec le moyen de les refuser.</p>
+  </section>
+
+  <section id="nefaitpas">
+    <div class="label">Limites</div>
+    <h2>Ce que l'application ne fait pas</h2>
+    <ul>
+      <li>En dehors d'AdMob et des mesures d'usage, elle n'utilise <strong>aucun autre traceur tiers, aucun autre outil de mesure d'audience</strong>.</li>
+      <li>Elle ne vend et ne cède <strong>elle-même aucune donnée</strong> à personne — ce que Google fait de son côté avec les données AdMob relève de sa propre politique, liée plus haut.</li>
+      <li>Elle <strong>n'ouvre aucune autre connexion</strong>. Le quiz, le répertoire et l'estimation fonctionnent entièrement hors ligne, y compris en mode avion — seules les pubs ont alors simplement le temps de ne pas charger.</li>
+    </ul>
+  </section>
+
+  <section id="estimation">
+    <div class="label">Calcul local</div>
+    <h2>L'estimation d'une pièce</h2>
+    <p>L'estimation est <strong>calculée sur le téléphone</strong>, hors ligne. Elle croise la cote de la marque enregistrée dans l'application, l'état que tu déclares, et la présence du détail qui fait la valeur de la pièce.</p>
+    <p>L'application ne consulte aucun marché et n'accède à aucune image. C'est un ordre de grandeur, pas une cotation.</p>
+  </section>
+
+  <section id="permissions">
+    <div class="label">Accès système</div>
+    <h2>Les permissions</h2>
+    <p>L'application <strong>ne demande ni l'appareil photo, ni l'accès au stockage, ni la position, ni les contacts</strong>. La permission déclarée est l'accès réseau, utilisée pour les pubs AdMob et, s'ils sont actifs, les compteurs d'usage ci-dessus. C'est vérifiable dans le manifeste de la version publiée.</p>
+  </section>
+
+  <section id="vinted">
+    <div class="label">Lien externe</div>
+    <h2>Le lien vers Vinted</h2>
+    <p>Chaque fiche propose un bouton « Voir sur Vinted ». Il ouvre ton navigateur sur une recherche publique du site vinted.fr, en passant uniquement le nom de la marque. Aucune donnée te concernant n'est transmise.</p>
+    <p>Une fois sur Vinted, tu quittes Quiz Resell : c'est la politique de confidentialité de Vinted qui s'applique, pas celle-ci.</p>
+  </section>
+
+  <div class="two-col">
+    <section id="supprimer" style="margin-bottom:0;">
+      <div class="label">Effacement</div>
+      <h2>Supprimer tes données</h2>
+      <p><strong>En désinstallant l'application.</strong> Tout est effacé : scores, historique, préférences. C'est immédiat et définitif.</p>
+      <p>L'application n'ayant ni compte ni identifiant, il n'existe aucune donnée te concernant ailleurs que sur ton téléphone — donc rien d'autre à demander, et personne à qui l'adresser.</p>
+    </section>
+
+    <section id="enfants" style="margin-bottom:0;">
+      <div class="label">Public</div>
+      <h2>Les enfants</h2>
+      <p>L'application ne collecte aucune donnée personnelle, quel que soit l'âge de la personne qui l'utilise.</p>
+    </section>
+  </div>
+
+  <section id="modifications">
+    <div class="label">Évolutions</div>
+    <h2>Modifications</h2>
+    <p>Toute évolution de cette politique sera publiée à cette même adresse, avec une nouvelle date en haut de page.</p>
+  </section>
+
+  <footer class="doc" id="contact">
+    <div>
+      <div class="card-title" style="margin-bottom:6px;">Contact</div>
+      <a href="mailto:yonitrulymasini@gmail.com">yonitrulymasini@gmail.com</a>
+    </div>
+    <div class="fine">Quiz Resell — document public, aucune connexion requise pour le lire.</div>
+  </footer>
+
+</div>
+</body>
+</html>
